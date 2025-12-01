@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander Keen</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+        #dos {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <!-- js-dos style sheet -->
+    <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+    <!-- js-dos -->
+    <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+</head>
+<body>
+    <div id="dos"></div>
+    <script>
+        // Prevent default behavior for arrow keys and others to avoid scrolling/browser actions
+        window.addEventListener("keydown", function(e) {
+            // Using e.code to target physical keys
+            const keysToPrevent = [
+                "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
+                "Space",
+                "ControlLeft", "ControlRight",
+                "AltLeft", "AltRight",
+                "Enter", "Escape"
+            ];
+
+            if(keysToPrevent.indexOf(e.code) > -1) {
+                e.preventDefault();
+            }
+        }, false);
+
+        Dos(document.getElementById("dos"), {
+            url: "game.zip",
+        });
+    </script>
+</body>
+</html>
